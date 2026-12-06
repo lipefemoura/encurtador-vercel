@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="description" content="Encurte links longos e acompanhe quantos cliques eles recebem." />
+    <title>Curtinho · encurtador de links</title>
+  </head>
+  <body>
+    <header class="topo">
+      <a href="/" class="marca"><img src="/favicon.svg" alt="" width="28" height="28" />Curtinho</a>
+    </header>
+
+    <main class="conteudo">
+      <section class="cartao">
+        <h1>Encurte seus links</h1>
+        <p class="sub">Cole um endereço longo e receba um link curto para compartilhar.</p>
+
+        <p id="aviso" class="aviso" hidden></p>
+
+        <form id="formulario" novalidate>
+          <label for="url">Link longo</label>
+          <div class="linha">
+            <input id="url" name="url" type="url" placeholder="https://exemplo.com/uma/pagina/com/endereco/enorme" autocomplete="off" required />
+            <button type="submit" id="enviar">Encurtar</button>
+          </div>
+
+          <details id="personalizar">
+            <summary>Escolher o final do link (opcional)</summary>
+            <div class="apelido">
+              <span id="prefixo"></span>
+              <input id="apelido" name="apelido" type="text" placeholder="meu-link" maxlength="32" autocomplete="off" />
+            </div>
+          </details>
+
+          <p id="erro" class="erro" role="alert" hidden></p>
+        </form>
+
+        <div id="resultado" class="resultado" hidden>
+          <p class="rotulo">Seu link curto</p>
+          <div class="linha">
+            <a id="link-curto" class="link-curto" target="_blank" rel="noopener"></a>
+            <button type="button" id="copiar" class="secundario">Copiar</button>
+          </div>
+          <p class="pequeno">Leva para <span id="destino-criado" class="destino"></span></p>
+        </div>
+      </section>
+
+      <section class="cartao">
+        <h2>Seus links</h2>
+        <p class="pequeno">Ficam salvos só neste navegador.</p>
+        <p id="vazio" class="vazio">Você ainda não encurtou nenhum link aqui.</p>
+        <ul id="lista" class="lista"></ul>
+      </section>
+    </main>
+
+    <footer id="rodape" class="rodape"></footer>
+    <script type="module" src="/src/inicio.js"></script>
+  </body>
+</html>
